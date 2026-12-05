@@ -22,6 +22,10 @@ export const useRocketStore = defineStore('rocket', () => {
     )
   })
 
+  function findRocket(id: string) {
+    return rockets.value.find((r) => r.id === id)
+  }
+
   async function loadRockets(force = false) {
     if (status.value === 'loading') return
     if (status.value === 'success' && !force) return
@@ -52,5 +56,5 @@ export const useRocketStore = defineStore('rocket', () => {
     return rocket
   }
 
-  return { rockets, filtered, status, error, query, loadRockets, addRocket }
+  return { rockets, filtered, status, error, query, loadRockets, addRocket, findRocket }
 })
