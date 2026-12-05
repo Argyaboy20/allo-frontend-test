@@ -69,11 +69,28 @@ watch(id, load, { immediate: true })
 
 <template>
   <v-container>
-    <v-btn to="/" prepend-icon="mdi-arrow-left" variant="text" class="mb-4">All rockets</v-btn>
+    <v-btn
+      to="/"
+      prepend-icon="mdi-arrow-left"
+      variant="text"
+      class="mb-4"
+    >
+      All rockets
+    </v-btn>
 
     <v-row v-if="status === 'loading'">
-      <v-col cols="12" md="6"><v-skeleton-loader type="image" /></v-col>
-      <v-col cols="12" md="6"><v-skeleton-loader type="heading, paragraph, list-item-two-line@3" /></v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <v-skeleton-loader type="image" />
+      </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <v-skeleton-loader type="heading, paragraph, list-item-two-line@3" />
+      </v-col>
     </v-row>
 
     <ErrorState
@@ -83,27 +100,70 @@ watch(id, load, { immediate: true })
       @retry="load"
     />
 
-    <div v-else-if="status === 'notFound'" class="not-found">
-      <v-icon icon="mdi-help-circle-outline" size="48" />
-      <h2 class="text-h6">Rocket not found</h2>
-      <p class="text-body-2 text-medium-emphasis">It may have been removed or never existed.</p>
-      <v-btn to="/" color="primary">Back to list</v-btn>
+    <div
+      v-else-if="status === 'notFound'"
+      class="not-found"
+    >
+      <v-icon
+        icon="mdi-help-circle-outline"
+        size="48"
+      />
+      <h2 class="text-h6">
+        Rocket not found
+      </h2>
+      <p class="text-body-2 text-medium-emphasis">
+        It may have been removed or never existed.
+      </p>
+      <v-btn
+        to="/"
+        color="primary"
+      >
+        Back to list
+      </v-btn>
     </div>
 
     <v-row v-else-if="rocket">
-      <v-col cols="12" md="6">
+      <v-col
+        cols="12"
+        md="6"
+      >
         <div class="rounded-lg overflow-hidden">
-          <RocketImage :src="rocket.imageUrl" :alt="rocket.name" :height="320" />
+          <RocketImage
+            :src="rocket.imageUrl"
+            :alt="rocket.name"
+            :height="320"
+          />
         </div>
       </v-col>
-      <v-col cols="12" md="6">
-        <h1 class="text-h5 text-sm-h4 mb-3">{{ rocket.name }}</h1>
-        <p v-if="rocket.description" class="mb-6">{{ rocket.description }}</p>
-        <p v-else class="text-medium-emphasis mb-6">No description available.</p>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <h1 class="text-h5 text-sm-h4 mb-3">
+          {{ rocket.name }}
+        </h1>
+        <p
+          v-if="rocket.description"
+          class="mb-6"
+        >
+          {{ rocket.description }}
+        </p>
+        <p
+          v-else
+          class="text-medium-emphasis mb-6"
+        >
+          No description available.
+        </p>
 
         <dl class="facts">
-          <div v-for="fact in facts" :key="fact.label" class="facts__row">
-            <dt class="text-medium-emphasis">{{ fact.label }}</dt>
+          <div
+            v-for="fact in facts"
+            :key="fact.label"
+            class="facts__row"
+          >
+            <dt class="text-medium-emphasis">
+              {{ fact.label }}
+            </dt>
             <dd>{{ fact.value }}</dd>
           </div>
         </dl>

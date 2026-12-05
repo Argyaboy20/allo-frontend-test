@@ -8,10 +8,24 @@ defineEmits<{ retry: [] }>()
 
 <template>
   <div class="error-state">
-    <v-icon icon="mdi-alert-circle-outline" size="48" color="error" />
-    <h2 class="text-h6">{{ title }}</h2>
-    <p class="text-body-2 text-medium-emphasis">{{ message }}</p>
-    <v-btn color="primary" prepend-icon="mdi-refresh" @click="$emit('retry')">Retry</v-btn>
+    <v-icon
+      icon="mdi-alert-circle-outline"
+      size="48"
+      color="error"
+    />
+    <h2 class="text-h6">
+      {{ title }}
+    </h2>
+    <p class="text-body-2 text-medium-emphasis">
+      {{ message }}
+    </p>
+    <v-btn
+      color="primary"
+      prepend-icon="mdi-refresh"
+      @click="$emit('retry')"
+    >
+      Retry
+    </v-btn>
   </div>
 </template>
 

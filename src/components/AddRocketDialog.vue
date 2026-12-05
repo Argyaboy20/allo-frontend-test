@@ -58,13 +58,33 @@ async function submit() {
 </script>
 
 <template>
-  <v-dialog v-model="open" max-width="520">
+  <v-dialog
+    v-model="open"
+    max-width="520"
+  >
     <v-card title="Add rocket">
       <v-card-text>
-        <v-form ref="formRef" @submit.prevent="submit">
-          <v-text-field v-model="form.name" label="Name *" :rules="[rules.required]" autofocus />
-          <v-textarea v-model="form.description" label="Description" rows="3" auto-grow />
-          <v-text-field v-model="form.imageUrl" label="Image URL" :rules="[rules.url]" />
+        <v-form
+          ref="formRef"
+          @submit.prevent="submit"
+        >
+          <v-text-field
+            v-model="form.name"
+            label="Name *"
+            :rules="[rules.required]"
+            autofocus
+          />
+          <v-textarea
+            v-model="form.description"
+            label="Description"
+            rows="3"
+            auto-grow
+          />
+          <v-text-field
+            v-model="form.imageUrl"
+            label="Image URL"
+            :rules="[rules.url]"
+          />
           <v-text-field
             v-model="form.launchCost"
             label="Cost per launch (USD)"
@@ -72,14 +92,32 @@ async function submit() {
             min="0"
             :rules="[rules.cost]"
           />
-          <v-text-field v-model="form.country" label="Country" hint="e.g. USA" persistent-hint />
-          <v-text-field v-model="form.firstFlight" label="First flight" type="date" class="mt-2" />
+          <v-text-field
+            v-model="form.country"
+            label="Country"
+            hint="e.g. USA"
+            persistent-hint
+          />
+          <v-text-field
+            v-model="form.firstFlight"
+            label="First flight"
+            type="date"
+            class="mt-2"
+          />
         </v-form>
       </v-card-text>
       <v-card-actions>
         <v-spacer />
-        <v-btn @click="open = false">Cancel</v-btn>
-        <v-btn color="primary" variant="flat" @click="submit">Add</v-btn>
+        <v-btn @click="open = false">
+          Cancel
+        </v-btn>
+        <v-btn
+          color="primary"
+          variant="flat"
+          @click="submit"
+        >
+          Add
+        </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
